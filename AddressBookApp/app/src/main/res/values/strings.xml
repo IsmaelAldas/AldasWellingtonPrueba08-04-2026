@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Address Book</string>
+    <string name="invalid_query_uri">URI de consulta no válida: </string>
+    <string name="insert_failed">Error al insertar el contacto: </string>
+    <string name="invalid_insert_uri">URI de inserción no válida: </string>
+    <string name="invalid_delete_uri">URI de eliminación no válida: </string>
+    <string name="invalid_update_uri">URI de actualización no válida: </string>
+    <string name="add_contact">Añadir Contacto</string>
+    <string name="edit_contact">Editar Contacto</string>
+    <string name="delete_contact">Eliminar Contacto</string>
+    <string name="confirm_delete">¿Estás seguro de que quieres eliminar este contacto?</string>
+    <string name="delete">Eliminar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="save_contact">Guardar</string>
+    <string name="hint_name">Nombre</string>
+    <string name="hint_phone">Teléfono</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_street">Calle</string>
+    <string name="hint_city">Ciudad</string>
+    <string name="hint_state">Estado</string>
+    <string name="hint_zip">Código Postal</string>
+    <string name="label_name">Nombre:</string>
+    <string name="label_phone">Teléfono:</string>
+    <string name="label_email">Email:</string>
+    <string name="label_street">Calle:</string>
+    <string name="label_city">Ciudad:</string>
+    <string name="label_state">Estado:</string>
+    <string name="label_zip">C.P.:</string>
+    <string name="no_contacts">No hay contactos guardados.</string>
+</resources>
