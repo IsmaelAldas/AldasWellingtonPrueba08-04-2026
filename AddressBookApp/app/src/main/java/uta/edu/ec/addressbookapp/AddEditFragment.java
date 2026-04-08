@@ -140,7 +140,8 @@ public class AddEditFragment extends Fragment implements LoaderManager.LoaderCal
         }
 
         // Teléfono de 10 dígitos (Solo números ya garantizado por inputType="phone" en XML)
-        String phone = phoneEditText.getText().toString().trim();
+        String phone = phoneEditText.getText().toString().trim().replace(" ", "")
+                .replace("-", "");
         if (phone.length() != 10) {
             phoneLayout.setError(getString(R.string.error_phone_invalid));
             isValid = false;
@@ -159,7 +160,8 @@ public class AddEditFragment extends Fragment implements LoaderManager.LoaderCal
     private void saveContact() {
         ContentValues values = new ContentValues();
         values.put(Contact.COLUMN_NAME, nameEditText.getText().toString().trim());
-        values.put(Contact.COLUMN_PHONE, phoneEditText.getText().toString().trim());
+        values.put(Contact.COLUMN_PHONE, phoneEditText.getText().toString().trim()
+                .replace(" ", "").replace("-",""));
         values.put(Contact.COLUMN_EMAIL, emailEditText.getText().toString().trim());
         values.put(Contact.COLUMN_STREET, streetEditText.getText().toString().trim());
         values.put(Contact.COLUMN_CITY, cityEditText.getText().toString().trim());

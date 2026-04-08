@@ -1,0 +1,15 @@
+----Ejercicio 1 – Normalización del teléfono----
+Explicacion
+Los unicos cambios fueron realizados en la clase AddEditFragment.java y en la linea 143 y en la linea 163
+
+LINEA 143:
+String phone = phoneEditText.getText().toString().trim().replace(" ", "")
+                .replace("-", "");
+LINEA 163:
+values.put(Contact.COLUMN_PHONE, phoneEditText.getText().toString().trim()
+                .replace(" ", "").replace("-",""));
+
+En ambas lineas hacemos uso de ".replace" para poder reemplazar el texto de un espacio o un guion para quitarlos por completo 
+y dejar el texto sin estos caracteres
+
+Los cambios son realizados unicamente en este archivo ya que unicamente en esta clase es en donde se validan los contactos para guardarlos posteriormente

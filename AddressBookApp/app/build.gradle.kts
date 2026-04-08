@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId = "uta.edu.ec.addressbookapp"
-        minSdk = 28
+        minSdk = 35
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
