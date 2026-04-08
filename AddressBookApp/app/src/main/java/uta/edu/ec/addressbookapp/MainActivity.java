@@ -1,10 +1,14 @@
 package uta.edu.ec.addressbookapp;
 
+import android.content.ContentValues;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.FragmentTransaction;
+import com.google.android.material.snackbar.Snackbar;
+import uta.edu.ec.addressbookapp.data.DatabaseDescription.Contact;
 
 public class MainActivity extends AppCompatActivity
         implements ContactsFragment.ContactsFragmentListener,
@@ -60,11 +64,20 @@ public class MainActivity extends AppCompatActivity
     }
 
     @Override
-    public void onContactDeleted() {
+    public void onContactDeleted(ContentValues deletedContact) {
         getSupportFragmentManager().popBackStack();
-        if (findViewById(R.id.fragmentContainer) == null) {
-            // En tablet, si se elimina, limpiamos el panel derecho o mostramos algo por defecto
-            // Por ahora, solo quitamos el fragmento de detalles
+
+        View coordinatorLayout = findViewById(R.id.fragmentContainer);
+        if (coordinatorLayout == null) {
+            coordinatorLayout = findViewById(R.id.rightPaneContainer);
+        }
+
+        if (coordinatorLayout != null) {
+            Snackbar snackbar = Snackbar.make(coordinatorLayout, R.string.contact_deleted, Snackbar.LENGTH_LONG);
+            snackbar.setAction(R.string.undo, v -> {
+                getContentResolver().insert(Contact.CONTENT_URI, deletedContact);
+            });
+            snackbar.show();
         }
     }
 
@@ -72,7 +85,6 @@ public class MainActivity extends AppCompatActivity
     public void onAddEditCompleted(Uri contactUri) {
         getSupportFragmentManager().popBackStack();
         if (findViewById(R.id.fragmentContainer) == null) {
-            // En tablet, mostramos los detalles del contacto recién guardado
             displayContact(contactUri, R.id.rightPaneContainer);
         }
     }

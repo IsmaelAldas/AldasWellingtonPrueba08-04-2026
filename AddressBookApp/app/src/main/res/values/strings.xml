@@ -27,4 +27,14 @@
     <string name="label_state">Estado:</string>
     <string name="label_zip">C.P.:</string>
     <string name="no_contacts">No hay contactos guardados.</string>
+
+    <!-- Validation Errors -->
+    <string name="error_name_required">El nombre es obligatorio (no puede estar vacío ni contener solo espacios)</string>
+    <string name="error_email_invalid">Email no válido</string>
+    <string name="error_phone_invalid">El teléfono debe tener exactamente 10 dígitos numéricos</string>
+    <string name="error_zip_invalid">El ZIP debe tener exactamente 5 dígitos numéricos</string>
+
+    <!-- Snackbar -->
+    <string name="contact_deleted">Contacto eliminado</string>
+    <string name="undo">DESHACER</string>
 </resources>

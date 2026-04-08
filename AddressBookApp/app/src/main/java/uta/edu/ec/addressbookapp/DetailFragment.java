@@ -2,6 +2,7 @@ package uta.edu.ec.addressbookapp;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
@@ -26,7 +27,7 @@ public class DetailFragment extends Fragment implements LoaderManager.LoaderCall
 
     public interface DetailFragmentListener {
         void onEditContact(Uri contactUri);
-        void onContactDeleted();
+        void onContactDeleted(ContentValues deletedContact);
     }
 
     private static final int CONTACT_LOADER = 0;
@@ -103,6 +104,18 @@ public class DetailFragment extends Fragment implements LoaderManager.LoaderCall
         }
     }
 
+    private ContentValues getContactValues() {
+        ContentValues values = new ContentValues();
+        values.put(Contact.COLUMN_NAME, nameTextView.getText().toString());
+        values.put(Contact.COLUMN_PHONE, phoneTextView.getText().toString());
+        values.put(Contact.COLUMN_EMAIL, emailTextView.getText().toString());
+        values.put(Contact.COLUMN_STREET, streetTextView.getText().toString());
+        values.put(Contact.COLUMN_CITY, cityTextView.getText().toString());
+        values.put(Contact.COLUMN_STATE, stateTextView.getText().toString());
+        values.put(Contact.COLUMN_ZIP, zipTextView.getText().toString());
+        return values;
+    }
+
     public static class ConfirmDeleteDialogFragment extends DialogFragment {
         @NonNull
         @Override
@@ -112,8 +125,9 @@ public class DetailFragment extends Fragment implements LoaderManager.LoaderCall
             builder.setMessage(R.string.confirm_delete);
             builder.setPositiveButton(R.string.delete, (dialog, which) -> {
                 DetailFragment detailFragment = (DetailFragment) getTargetFragment();
+                ContentValues deletedValues = detailFragment.getContactValues();
                 detailFragment.getActivity().getContentResolver().delete(detailFragment.contactUri, null, null);
-                detailFragment.listener.onContactDeleted();
+                detailFragment.listener.onContactDeleted(deletedValues);
             });
             builder.setNegativeButton(R.string.cancel, null);
             return builder.create();

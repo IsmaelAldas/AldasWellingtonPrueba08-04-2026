@@ -9,7 +9,7 @@
     <style name="Theme.AddressBookApp" parent="Base.Theme.AddressBookApp" />
 
     <style name="ContactDetailTextView">
-        <item name="android:background">@drawable/text_border</item>
+        <item name="android:background">@drawable/textview_border</item>
         <item name="android:layout_marginTop">4dp</item>
         <item name="android:layout_marginBottom">16dp</item>
         <item name="android:padding">8dp</item>
