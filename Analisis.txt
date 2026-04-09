@@ -1,0 +1,5 @@
+2.- Dentro de la carpeta "data" podemos encontrar 3 archivos entre los cuales estan la base de datos, su estructura para mostrarlo en pantalla y un intermediario
+el cual interactua con lo que es el funcionamiento del programa y la base de datos la cual esta en la clase "DatabaseDescription"
+- Clase DatabaseDescription: Es la estructura fundamental de la base de datos
+- Clase AddressBookContentProvider: Es la clase la cual funciona como intermediario entre la base de datos y el programa con el fin de aumentar una capa de seguridad
+- Clase AddressBookDatabaseHelper: Contiene 
